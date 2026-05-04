@@ -1,0 +1,29 @@
+{
+  "entities": {
+    "Prompt": {
+      "title": "Prompt",
+      "description": "A single prompt entry in the application",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "image": { "type": "string" },
+        "promptText": { "type": "string" },
+        "settings": { "type": "string" },
+        "authorId": { "type": "string" },
+        "isPremium": { "type": "boolean" },
+        "price": { "type": "number", "description": "Price in INR, 0 if free" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "promptText", "authorId", "isPremium", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "prompts/{promptId}": {
+      "schema": { "$ref": "#/entities/Prompt" },
+      "description": "Collection of all prompts uploaded by creators"
+    }
+  }
+}

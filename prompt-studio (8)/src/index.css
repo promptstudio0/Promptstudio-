@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-gold-300: #FBF5B7;
+  --color-gold-400: #FCF6BA;
+  --color-gold-500: #D4AF37;
+  --color-gold-600: #BF953F;
+  --color-gold-700: #AA771C;
+  --color-gold-800: #8c6012;
+
+  --color-surface: rgba(255, 255, 255, 0.05);
+  --color-surface-hover: rgba(255, 255, 255, 0.08);
+  --color-surface-border: rgba(255, 255, 255, 0.15);
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth bg-black text-white;
+  }
+  body {
+    @apply antialiased text-gray-300;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display text-white tracking-tight;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-surface backdrop-blur-xl border border-surface-border;
+  }
+  .glass-card {
+    @apply bg-surface backdrop-blur-xl border border-surface-border rounded-2xl transition-all duration-300 hover:bg-surface-hover hover:border-gold-500/50;
+  }
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-gold-300 via-gold-500 to-gold-700;
+  }
+  .bg-gradient-gold {
+    @apply bg-gradient-to-r from-gold-300 via-gold-500 to-gold-700;
+  }
+  .btn-primary {
+    background: linear-gradient(to right, #FBF5B7, #D4AF37, #AA771C) !important;
+    color: #000000 !important;
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-full font-bold hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all duration-300 transform hover:scale-105;
+  }
+  .btn-secondary {
+    background: transparent !important;
+    color: #FFFFFF !important;
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-full font-bold border border-gold-500/50 hover:border-gold-500 hover:bg-gold-500/20 transition-all duration-300;
+  }
+}
